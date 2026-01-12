@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Agendar Cita</h2>
+<form method="post" class="mt-3">
+  <div class="row g-2">
+    <div class="col-md-6">
+      <label class="form-label">Paciente *</label>
+      <select class="form-select" name="paciente_id">
+        <option value="">-- Selecciona --</option>
+        {% for id, nombre in pacientes %}
+          <option value="{{ id }}" {% if form and form.paciente_id == (id|string) %}selected{% endif %}>{{ nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Médico *</label>
+      <select class="form-select" name="medico_id">
+        <option value="">-- Selecciona --</option>
+        {% for id, nombre in medicos %}
+          <option value="{{ id }}" {% if form and form.medico_id == (id|string) %}selected{% endif %}>{{ nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Consultorio</label>
+      <select class="form-select" name="consultorio_id">
+        <option value="">-- (opcional) --</option>
+        {% for id, num in consultorios %}
+          <option value="{{ id }}" {% if form and form.consultorio_id == (id|string) %}selected{% endif %}>{{ num }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Fecha *</label>
+      <input class="form-control" type="date" name="fecha" value="{{ (form.fecha if form else '') }}">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Hora *</label>
+      <input class="form-control" type="time" name="hora" value="{{ (form.hora if form else '') }}">
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Motivo</label>
+      <textarea class="form-control" name="motivo_consulta">{{ (form.motivo_consulta if form else '') }}</textarea>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Estado</label>
+      <select class="form-select" name="estado">
+        {% set estado = (form.estado if form else 'PENDIENTE') %}
+        <option value="PENDIENTE" {% if estado == 'PENDIENTE' %}selected{% endif %}>PENDIENTE</option>
+        <option value="ATENDIDA" {% if estado == 'ATENDIDA' %}selected{% endif %}>ATENDIDA</option>
+        <option value="CANCELADA" {% if estado == 'CANCELADA' %}selected{% endif %}>CANCELADA</option>
+      </select>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label">Observaciones</label>
+      <textarea class="form-control" name="observaciones">{{ (form.observaciones if form else '') }}</textarea>
+    </div>
+  </div>
+
+  <div class="mt-3 d-flex gap-2">
+    <button class="btn btn-success" type="submit">Guardar</button>
+    <a class="btn btn-secondary" href="{{ url_for('citas') }}">Cancelar</a>
+  </div>
+
+  <div class="alert alert-info mt-3">
+    <strong>Regla:</strong> no permite agendar 2 citas al mismo médico en la misma fecha y hora (si no está CANCELADA).
+  </div>
+</form>
+{% endblock %}

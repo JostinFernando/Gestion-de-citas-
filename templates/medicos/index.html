@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h2>Médicos</h2>
+  <a class="btn btn-primary" href="{{ url_for('medicos_nuevo') }}">Nuevo Médico</a>
+</div>
+<hr>
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Apellido</th><th>Especialidad</th><th>Registro</th><th>Teléfono</th><th>Email</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r[0] }}</td>
+      <td>{{ r[1] }}</td>
+      <td>{{ r[2] }}</td>
+      <td>{{ r[3] }}</td>
+      <td>{{ r[4] or "-" }}</td>
+      <td>{{ r[5] or "-" }}</td>
+      <td>{{ r[6] or "-" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

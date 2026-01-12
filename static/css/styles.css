@@ -1,0 +1,66 @@
+:root{
+    --bg1:#0b1220;
+    --bg2:#0f1b2e;
+    --accent:#8b5cf6;
+    --accent2:#22c55e;
+    --text:#e5e7eb;
+  }
+  
+  *{ font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+  
+  .app-bg{
+    color: var(--text);
+    background:
+      radial-gradient(900px 500px at 20% 10%, rgba(139,92,246,.25), transparent 60%),
+      radial-gradient(900px 500px at 80% 20%, rgba(34,197,94,.18), transparent 55%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+    min-height: 100vh;
+  }
+  
+  .nav-glass{
+    background: rgba(15, 23, 42, 0.60);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  
+  .brand-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 0 6px rgba(223, 216, 238, 0.12);
+  }
+  
+  .fw-800{ font-weight: 800; }
+  .text-accent{ color: #a78bfa; }
+  
+  .hero-shell{
+    background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(255, 255, 255, 0.4);
+  }
+  
+  .side-panel{
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  }
+  
+  .mini-card{
+    background: rgba(26, 87, 231, 0.45);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  
+  .mini-card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(255, 255, 255, 0.35);
+  }
+  
+  .soft-hr{
+    border-color: rgba(255,255,255,.10);
+  }
+  

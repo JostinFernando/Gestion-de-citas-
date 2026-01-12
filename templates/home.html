@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title %}Inicio · Hospital Citas{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <section class="hero-shell p-4 p-md-5">
+    <div class="row align-items-center g-4">
+
+      <!-- IZQUIERDA -->
+      <div class="col-lg-7">
+        <span class="badge soft-badge mb-3">
+          <i class="bi bi-hospital me-1"></i>
+          Gestión Hospitalaria
+        </span>
+
+        <h1 class="display-5 fw-800 mb-3">
+          Sistema de gestión de <span class="text-accent">citas médicas</span>
+        </h1>
+
+        <p class="lead text-muted mb-4">
+          Registra pacientes, administra médicos y organiza citas médicas de forma sencilla.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary btn-lg btn-modern" href="{{ url_for('pacientes') }}">
+            <i class="bi bi-people me-2"></i> Gestionar Pacientes
+          </a>
+
+          <a class="btn btn-outline-light btn-lg btn-modern" href="{{ url_for('medicos') }}">
+            <i class="bi bi-heart-pulse me-2"></i> Gestionar Médicos
+          </a>
+
+          <a class="btn btn-success btn-lg btn-modern" href="{{ url_for('citas') }}">
+            <i class="bi bi-calendar2-week me-2"></i> Agenda de Citas
+          </a>
+        </div>
+      </div>
+
+     
+
+</div>
+{% endblock %}

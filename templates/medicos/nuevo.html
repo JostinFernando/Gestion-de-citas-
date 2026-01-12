@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Nuevo Médico</h2>
+<form method="post" class="mt-3">
+  <div class="row g-2">
+    <div class="col-md-6">
+      <label class="form-label">Nombre *</label>
+      <input class="form-control" name="nombre" value="{{ (form.nombre if form else '') }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Apellido *</label>
+      <input class="form-control" name="apellido" value="{{ (form.apellido if form else '') }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Especialidad ID (opcional)</label>
+      <input class="form-control" type="number" name="especialidad_id" value="{{ (form.especialidad_id if form else '') }}">
+      <div class="form-text">En el primer avance ingresas el ID (luego lo hacemos combo).</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Registro profesional</label>
+      <input class="form-control" name="registro_profesional" value="{{ (form.registro_profesional if form else '') }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Teléfono</label>
+      <input class="form-control" name="telefono" value="{{ (form.telefono if form else '') }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Email</label>
+      <input class="form-control" type="email" name="email" value="{{ (form.email if form else '') }}">
+    </div>
+    <div class="col-12">
+      <label class="form-label">Horario de trabajo</label>
+      <input class="form-control" name="horario_trabajo" placeholder="Ej: Lunes-Viernes 08:00-16:00" value="{{ (form.horario_trabajo if form else '') }}">
+    </div>
+  </div>
+
+  <div class="mt-3 d-flex gap-2">
+    <button class="btn btn-success" type="submit">Guardar</button>
+    <a class="btn btn-secondary" href="{{ url_for('medicos') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

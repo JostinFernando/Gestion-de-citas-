@@ -1,0 +1,140 @@
+import os
+from flask import Flask, render_template, request, redirect, url_for, flash
+from dotenv import load_dotenv
+
+from repositories.pacientes_repo import listar_pacientes, crear_paciente
+from repositories.medicos_repo import listar_medicos, crear_medico
+from repositories.catalogos_repo import pacientes_combo, medicos_combo, consultorios_combo
+from repositories.citas_repo import agenda, crear_cita
+
+load_dotenv()
+
+def create_app():
+    app = Flask(__name__)
+    app.secret_key = os.getenv("SECRET_KEY", "dev-secret")
+
+    @app.get("/")
+    def home():
+        return render_template("home.html")
+
+    # === Pacientes ===
+    @app.get("/pacientes")
+    def pacientes():
+        rows = listar_pacientes()
+        return render_template("pacientes/index.html", rows=rows)
+
+    @app.get("/pacientes/nuevo")
+    def pacientes_nuevo():
+        return render_template("pacientes/nuevo.html")
+
+    @app.post("/pacientes/nuevo")
+      
+    def pacientes_nuevo_post():
+        nombre = request.form.get("nombre", "").strip()
+        apellido = request.form.get("apellido", "").strip()
+        cedula = request.form.get("cedula", "").strip()
+        telefono = request.form.get("telefono") or None
+        email = request.form.get("email") or None
+
+        if not nombre or not apellido or not cedula:
+            flash("Nombre, Apellido y Cédula son obligatorios.", "danger")
+            return render_template("pacientes/nuevo.html",
+                                   form={"nombre": nombre, "apellido": apellido, "cedula": cedula,
+                                         "telefono": telefono, "email": email})
+
+        try:
+            crear_paciente(nombre, apellido, cedula, telefono, email)
+            flash("Paciente creado correctamente.", "success")
+            return redirect(url_for("pacientes"))
+        except Exception as e:
+            flash(f"Error al crear paciente: {e}", "danger")
+            return render_template("pacientes/nuevo.html",
+                                   form={"nombre": nombre, "apellido": apellido, "cedula": cedula,
+                                         "telefono": telefono, "email": email})
+
+
+    # === Médicos ===
+    @app.get("/medicos")
+    def medicos():
+        rows = listar_medicos()
+        return render_template("medicos/index.html", rows=rows)
+
+    @app.get("/medicos/nuevo")
+    def medicos_nuevo():
+        return render_template("medicos/nuevo.html")
+
+    @app.post("/medicos/nuevo")
+    def medicos_nuevo_post():
+        data = {
+            "nombre": request.form.get("nombre","").strip(),
+            "apellido": request.form.get("apellido","").strip(),
+            "especialidad_id": request.form.get("especialidad_id") or None,
+            "registro_profesional": request.form.get("registro_profesional") or None,
+            "telefono": request.form.get("telefono") or None,
+            "email": request.form.get("email") or None,
+            "horario_trabajo": request.form.get("horario_trabajo") or None,
+        }
+
+        if not data["nombre"] or not data["apellido"]:
+            flash("Nombre y Apellido son obligatorios.", "danger")
+            return render_template("medicos/nuevo.html", form=data)
+
+        crear_medico(data)
+        flash("Médico creado correctamente.", "success")
+        return redirect(url_for("medicos"))
+
+    # === Citas ===
+    @app.get("/citas")
+    def citas():
+        rows = agenda()
+        return render_template("citas/index.html", rows=rows)
+
+    @app.get("/citas/nueva")
+    def citas_nueva():
+        return render_template(
+            "citas/nueva.html",
+            pacientes=pacientes_combo(),
+            medicos=medicos_combo(),
+            consultorios=consultorios_combo()
+        )
+
+    @app.post("/citas/nueva")
+    def citas_nueva_post():
+        data = {
+            "paciente_id": request.form.get("paciente_id") or "",
+            "medico_id": request.form.get("medico_id") or "",
+            "consultorio_id": request.form.get("consultorio_id") or None,
+            "fecha": request.form.get("fecha") or "",
+            "hora": request.form.get("hora") or "",
+            "motivo_consulta": request.form.get("motivo_consulta") or None,
+            "estado": request.form.get("estado") or "PENDIENTE",
+            "observaciones": request.form.get("observaciones") or None,
+        }
+
+        if not data["paciente_id"] or not data["medico_id"] or not data["fecha"] or not data["hora"]:
+            flash("Paciente, Médico, Fecha y Hora son obligatorios.", "danger")
+            return render_template(
+                "citas/nueva.html",
+                pacientes=pacientes_combo(),
+                medicos=medicos_combo(),
+                consultorios=consultorios_combo(),
+                form=data
+            )
+
+        try:
+            crear_cita(data)
+            flash("Cita agendada correctamente.", "success")
+            return redirect(url_for("citas"))
+        except ValueError as e:
+            flash(str(e), "danger")
+            return render_template(
+                "citas/nueva.html",
+                pacientes=pacientes_combo(),
+                medicos=medicos_combo(),
+                consultorios=consultorios_combo(),
+                form=data
+            )
+
+    return app
+
+app = create_app()
