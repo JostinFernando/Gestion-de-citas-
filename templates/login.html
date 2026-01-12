@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingreso | Gestión de Citas</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;background:#f4f6fb}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:420px;background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.08);padding:22px}
+    .top{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+    .logo{width:44px;height:44px;border-radius:12px;background:#eaf0ff;display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{font-size:18px;margin:0}
+    p{margin:6px 0 0;color:#666;font-size:13px}
+    label{font-size:13px;color:#333}
+    input{width:100%;padding:12px;margin-top:6px;margin-bottom:12px;border:1px solid #dfe3ee;border-radius:12px;outline:none}
+    input:focus{border-color:#8aa7ff}
+    .row{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px}
+    button{width:100%;padding:12px;border:0;border-radius:12px;cursor:pointer;font-weight:600}
+    .hint{font-size:12px;color:#6b7280;margin-top:10px}
+    .flash{padding:10px;border-radius:12px;margin:10px 0;font-size:13px}
+    .danger{background:#ffe8ea;color:#9b1c1c}
+    .info{background:#e8f2ff;color:#1e429f}
+    .warning{background:#fff7e6;color:#8a6100}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="top">
+      <div class="logo">GC</div>
+      <div>
+        <h1>Sistema de Gestión de Citas</h1>
+        <p>Ingrese con su usuario y contraseña</p>
+      </div>
+    </div>
+
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% if msgs %}
+        {% for cat, msg in msgs %}
+          <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" autocomplete="on">
+      <label>Usuario</label>
+      <input name="username" autocomplete="username" required>
+
+      <label>Contraseña</label>
+      <input type="password" name="password" autocomplete="current-password" required>
+
+      <div class="row">
+        <label style="display:flex;gap:8px;align-items:center;">
+          <input type="checkbox" name="remember" style="width:auto;margin:0;">
+          Recordarme
+        </label>
+      </div>
+
+      <button type="submit">Ingresar</button>
+      <div class="hint">Acceso restringido a personal autorizado.</div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

@@ -27,5 +27,22 @@ def crear_medico(data: dict):
                     INSERT INTO medico (nombre, apellido, especialidad_id, registro_profesional, telefono, email, horario_trabajo)
                     VALUES (%(nombre)s,%(apellido)s,%(especialidad_id)s,%(registro_profesional)s,%(telefono)s,%(email)s,%(horario_trabajo)s)
                 """, data)
+                
     finally:
         pool.putconn(conn)
+        
+        
+def listar_especialidades():
+    pool = DbSingleton.get_pool()
+    conn = pool.getconn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                SELECT id_especialidad, nombre_especialidad
+                FROM especialidad
+                ORDER BY nombre_especialidad
+            """)
+            return cur.fetchall()
+    finally:
+        pool.putconn(conn)
+
