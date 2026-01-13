@@ -7,10 +7,9 @@ from repositories.medicos_repo import listar_medicos, crear_medico
 from repositories.catalogos_repo import pacientes_combo, medicos_combo, consultorios_combo
 from repositories.citas_repo import agenda, crear_cita
 
-# ✅ NUEVO: especialidades para combo en médicos
+
 from repositories.especialidades_repo import listar_especialidades
 
-# ✅ Login pro
 from flask_login import login_required, current_user
 from auth import auth_bp, login_manager
 
@@ -21,30 +20,29 @@ def create_app():
     app = Flask(__name__)
     app.secret_key = os.getenv("SECRET_KEY", "dev-secret")
 
-    # ✅ Inicializa Flask-Login + registra blueprint auth
+
     login_manager.init_app(app)
     app.register_blueprint(auth_bp)
 
-    # ✅ Para usar current_user en todos los templates (home.html, layout.html, etc.)
+
     @app.context_processor
     def inject_user():
         return dict(current_user=current_user)
 
     # === Home (protegido) ===
     @app.get("/")
-    @login_required
+   
     def home():
         return render_template("home.html")
 
     # === Pacientes ===
     @app.get("/pacientes")
-    @login_required
+ 
     def pacientes():
         rows = listar_pacientes()
         return render_template("pacientes/index.html", rows=rows)
 
     @app.get("/pacientes/nuevo")
-    @login_required
     def pacientes_nuevo():
         return render_template("pacientes/nuevo.html")
 
@@ -89,13 +87,13 @@ def create_app():
 
     # === Médicos ===
     @app.get("/medicos")
-    @login_required
+   
     def medicos():
         rows = listar_medicos()
         return render_template("medicos/index.html", rows=rows)
 
     @app.get("/medicos/nuevo")
-    @login_required
+    
     def medicos_nuevo():
         especialidades = listar_especialidades()
         return render_template(
@@ -104,7 +102,7 @@ def create_app():
         )
 
     @app.post("/medicos/nuevo")
-    @login_required
+    
     def medicos_nuevo_post():
         especialidad_id = request.form.get("especialidad_id")
         if not especialidad_id:
@@ -146,7 +144,7 @@ def create_app():
 
     # === Citas ===
     @app.get("/citas")
-    @login_required
+    
     def citas():
         rows = agenda()
         return render_template("citas/index.html", rows=rows)
@@ -162,7 +160,7 @@ def create_app():
         )
 
     @app.post("/citas/nueva")
-    @login_required
+    
     def citas_nueva_post():
         data = {
             "paciente_id": request.form.get("paciente_id") or "",
